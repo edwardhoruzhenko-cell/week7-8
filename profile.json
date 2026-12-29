@@ -2,5 +2,43 @@
   "firstName": "Eddie",
   "lastName": "Eddies",
   "age": 67,
-  "email": "eddieeddies@normail.trx"
+  "email": "eddieeddies@normail.trx",
+  "role": "Noorem veebiarendaja/IT-õpilane",
+  "summary": "Olen motiveeritud ja IT-huviline, kellele meeldib veebiarendus ning kasutajasõbralike veebilehtede ja rakenduste loomine. Mulle meeldib lahendada tehnilisi probleeme, leida praktilisi lahendusi ning katsetada erinevate tehnoloogiate ja tööriistadega. Õpin pidevalt uusi oskusi ja täiendan oma teadmisi, et areneda veebiarenduse ja kasutajaliideste loomise valdkonnas. Olen kohusetundlik, õpihimuline ja valmis omandama uusi teadmisi ning rakendama neid praktilistes projektides.",
+  "education": [
+    "IT-õpingud",
+    "Veebiarenduse kursused",
+    "Iseseisev õppimine"
+  ],
+  "experience": [
+    "Praktika veebiarenduses",
+    "Iseseisev projektide arendamine",
+    "Koostöö meeskonnaga"
+  ],
+  "competencies": [
+    {
+      "title": "Keeled",
+      "items": [
+        "Eesti keel - emakeel",
+        "Inglise keel - B2",
+        "Vene keel - A2"
+      ]
+    },
+    {
+      "title": "Tehnilised oskused",
+      "items": [
+        "HTML, CSS, JavaScript",
+        "React.js ja Node.js",
+        "Git ja GitHub"
+      ]
+    },
+    {
+      "title": "Muud oskused",
+      "items": [
+        "Probleemide lahendamine",
+        "Meeskonnatöö ja suhtlemisoskus",
+        "Loovus ja innovatsioon"
+      ]
+    }
+  ]
 }
