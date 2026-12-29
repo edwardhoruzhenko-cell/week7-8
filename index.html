@@ -29,7 +29,9 @@
 
             <div class="image-container">
                 <div class="recipe-image">
-                    <img src="images/cat.avif" alt="cat">
+                    <button class="gallery-image-button" type="button" aria-label="Show next picture">
+                        <img id="gallery-image" src="images/1.avif" alt="Picture 1 of 4">
+                    </button>
                 </div>
 
                 <div class="image-actions">
@@ -163,6 +165,30 @@
             
     </div>
 
+    <script>
+        const galleryImages = [
+            "images/1.avif",
+            "images/2.jpg",
+            "images/3.jpg",
+            "images/4.jpg"
+        ];
+        const galleryButton = document.querySelector(".gallery-image-button");
+        const galleryImage = document.querySelector("#gallery-image");
+        let currentImageIndex = 0;
+
+        galleryImage.addEventListener("animationend", () => {
+            galleryImage.classList.remove("is-transitioning");
+        });
+
+        galleryButton.addEventListener("click", () => {
+            currentImageIndex = (currentImageIndex + 1) % galleryImages.length;
+            galleryImage.src = galleryImages[currentImageIndex];
+            galleryImage.alt = `Picture ${currentImageIndex + 1} of ${galleryImages.length}`;
+            galleryImage.classList.remove("is-transitioning");
+            void galleryImage.offsetWidth;
+            galleryImage.classList.add("is-transitioning");
+        });
+    </script>
 
     
 </body>
