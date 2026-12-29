@@ -13,6 +13,14 @@
             <h1>Eddie Eddies</h1>
             <p class="author">Noorem veebiarendaja/IT-õpilane</p>
 
+            <dl class="profile-details">
+                <div><dt>Eesnimi:</dt><dd id="profile-first-name">Laen...</dd></div>
+                <div><dt>Perekonnanimi:</dt><dd id="profile-last-name">Laen...</dd></div>
+                <div><dt>Vanus:</dt><dd id="profile-age">Laen...</dd></div>
+                <div><dt>E-post:</dt><dd id="profile-email">Laen...</dd></div>
+            </dl>
+            <p id="profile-load-status" role="status" aria-live="polite"></p>
+
             <div class="rating">
                 <ul class="rating-stars">
                     <li><i class="fa-solid fa-star"></i></li>
@@ -188,6 +196,25 @@
             void galleryImage.offsetWidth;
             galleryImage.classList.add("is-transitioning");
         });
+
+        const profileStatus = document.querySelector("#profile-load-status");
+        fetch("profile.json")
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error(`Could not load profile.json (${response.status})`);
+                }
+                return response.json();
+            })
+            .then(profile => {
+                document.querySelector("#profile-first-name").textContent = profile.firstName;
+                document.querySelector("#profile-last-name").textContent = profile.lastName;
+                document.querySelector("#profile-age").textContent = profile.age;
+                document.querySelector("#profile-email").textContent = profile.email;
+            })
+            .catch(error => {
+                profileStatus.textContent = "Isikuandmete laadimine ebaõnnestus.";
+                console.error("Could not load profile data:", error);
+            });
     </script>
 
     
